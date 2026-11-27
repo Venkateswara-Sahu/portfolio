@@ -1,157 +1,248 @@
 import { expect, test } from "@playwright/test";
 
-test("project selection supports focus, arrows, click, and persistent case-study links", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Preview Vigil" }).focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("button", { name: "Preview F1InsightAI" })).toBeFocused();
-  await expect(page.getByRole("region", { name: "F1InsightAI project preview" })).toBeVisible();
-  await page.keyboard.press("End");
-  await expect(page.getByRole("button", { name: "Preview CTR Predictor" })).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("button", { name: "Preview Vigil" })).toBeFocused();
-  await page.getByRole("button", { name: "Preview P&ID Intelligence" }).click();
-  await expect(page.getByRole("region", { name: "P&ID Intelligence project preview" })).toBeVisible();
-  for (const title of ["Vigil", "F1InsightAI", "P&ID Intelligence", "CTR Predictor"]) {
-    await expect(page.getByRole("link", { name: `Read ${title} case study` })).toBeVisible();
-  }
-});
+const chapters = [
+  { slug: "f1insightai", code: "VS.01", title: "F1InsightAI" },
+  { slug: "vigil", code: "VS.02", title: "Vigil" },
+  { slug: "table-review", code: "VS.03", title: "Table Review" },
+  { slug: "pid-intelligence", code: "VS.04", title: "P&ID Intelligence" },
+  { slug: "ctr-predictor", code: "VS.05", title: "CTR Predictor" },
+] as const;
 
-test("pointer hover updates after a click but preserves keyboard-visible focus", async ({ page }) => {
-  await page.goto("/");
-  const vigil = page.getByRole("button", { name: "Preview Vigil" });
-  const f1 = page.getByRole("button", { name: "Preview F1InsightAI" });
-  await vigil.click();
-  await expect(vigil).toBeFocused();
-  expect(await vigil.evaluate(button => button.matches(":focus-visible"))).toBe(false);
-  await f1.hover();
-  await expect(page.getByRole("region", { name: "F1InsightAI project preview" })).toBeVisible();
+for (const width of [390, 768, 1440]) {
+  test(`homepage renders cleanly at ${width}px with zero overflow, zero console errors, and zero backdrop-blur`, async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    const consoleErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
 
-  await page.keyboard.press("ArrowDown");
-  await expect(f1).toBeFocused();
-  expect(await f1.evaluate(button => button.matches(":focus-visible"))).toBe(true);
-  await page.getByRole("button", { name: "Preview P&ID Intelligence" }).hover();
-  await expect(f1).toBeFocused();
-  await expect(page.getByRole("region", { name: "F1InsightAI project preview" })).toBeVisible();
-});
-
-for (const width of [390, 768, 1440, 1920]) {
-  test(`content fits the ${width}px viewport with readable body copy`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await expect(page.locator("article")).toHaveCount(4);
-    const bodySizes = await page.locator(".case-study__narrative > div p, .case-study__evidence > p").evaluateAll(elements => elements.map(element => parseFloat(getComputedStyle(element).fontSize)));
-    expect(Math.min(...bodySizes)).toBeGreaterThanOrEqual(16);
-    if (width === 390) await expect(page.locator("#project-stage .system-visual__mobile")).toBeVisible();
-    if (width === 1440) expect((await page.locator("#work").boundingBox())?.y).toBeLessThan(650);
+
+    // Zero horizontal overflow
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+
+    // Zero backdrop-blur anywhere in rendered CSS
+    const blurredNodes = await page.evaluate(() => {
+      const hits: string[] = [];
+      for (const el of Array.from(document.querySelectorAll("*"))) {
+        const style = window.getComputedStyle(el);
+        const bf = style.backdropFilter || "";
+        const wbf =
+          (style as CSSStyleDeclaration & { webkitBackdropFilter?: string })
+            .webkitBackdropFilter || "";
+        if (
+          (bf && bf !== "none" && bf.includes("blur")) ||
+          (wbf && wbf !== "none" && wbf.includes("blur"))
+        ) {
+          hits.push(`${el.tagName}.${el.className}`);
+        }
+      }
+      return hits;
+    });
+    expect(blurredNodes).toEqual([]);
+
+    // Hero cover spread + portrait
+    const h1 = page.getByRole("heading", { level: 1 });
+    await expect(h1).toBeVisible();
+    await expect(h1).toContainText(/Venkateswara/i);
+    await expect(h1).toContainText(/Sahu/i);
+
+    const portrait = page.getByAltText(
+      /Editorial halftone portrait of Venkateswara Sahu — inspect with optical loupe/i,
+    );
+    await expect(portrait).toBeVisible();
+    expect(
+      await portrait.evaluate((img: HTMLImageElement) => img.naturalWidth),
+    ).toBeGreaterThan(0);
+
+    // Contents TOC + all 5 chapter links
+    await expect(
+      page.getByRole("heading", { level: 2, name: /Five Fights/i }),
+    ).toBeVisible();
+    for (const ch of chapters) {
+      await expect(
+        page.locator(`a[href="/work/${ch.slug}"]`).first(),
+      ).toBeVisible();
+    }
+
+    // On desktop, Red Thread SVG renders a continuous path linking plates
+    if (width >= 1024) {
+      const redThreadPath = await page
+        .locator('svg path[stroke="#c8201a"]')
+        .first()
+        .getAttribute("d");
+      expect(redThreadPath).toBeTruthy();
+      expect((redThreadPath ?? "").length).toBeGreaterThan(80);
+    }
+
+    // Closing colophon
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: /Bring me something that doesn't add up\. Σ!/i,
+      }),
+    ).toBeVisible();
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
   });
 }
 
-test("all case-study details and links work without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-  const page = await context.newPage();
-  await page.goto("http://localhost:3020");
-  for (const id of ["vigil", "f1insightai", "pid-intelligence", "ctr-predictor"]) {
-    await page.locator(`#${id} summary`).click();
-    await expect(page.locator(`#${id} details`)).toHaveAttribute("open", "");
-    await expect(page.locator(`#${id} .technical-details__body`)).toBeVisible();
-  }
-  await page.getByRole("link", { name: "Read F1InsightAI case study" }).click();
-  await expect(page).toHaveURL(/#f1insightai$/);
-  await context.close();
+test("all five /work/[slug] tear-downs, exploded wipe controls, and interactive proofs work", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  // VS.01 — F1InsightAI
+  await page.goto("/work/f1insightai");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "F1InsightAI" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Exploded", exact: true }).click();
+  await expect(page.getByText("Exploded View")).toBeVisible();
+  await page.getByRole("button", { name: /Enriched FAISS RAG/i }).click();
+  await expect(page.getByText(/NODE 02 · ENRICHED FAISS RAG/i)).toBeVisible();
+  await expect(page.getByText(/701,694 rows/i).first()).toBeVisible();
+
+  // VS.02 — Vigil
+  await page.goto("/work/vigil");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Vigil" }),
+  ).toBeVisible();
+  await expect(page.getByText("65.0% → 95.0%").first()).toBeVisible();
+  await page.getByRole("button", { name: /Westfall–Young Calibrated/i }).click();
+  await expect(page.getByText(/17 \/ 500/).first()).toBeVisible();
+  await page.getByRole("button", { name: /Raw Pearson/i }).click();
+  await expect(page.getByText(/492 \/ 500/).first()).toBeVisible();
+
+  // VS.03 — Table Review
+  await page.goto("/work/table-review");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Table Review" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Exploded", exact: true }).click();
+  await expect(page.getByText("Exploded View")).toBeVisible();
+  await page.getByRole("button", { name: /Inject OCR Slip/i }).click();
+  await expect(page.getByText(/Σ! −\$10,000/).first()).toBeVisible();
+  const nightBtn = page.getByRole("button", { name: /Night Paper PDF/i });
+  await nightBtn.click();
+  await expect(nightBtn).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: /Reset \(Σ OK\)/i }).click();
+  await expect(
+    page.getByText(/All horizontal & vertical cross-foots reconcile/i),
+  ).toBeVisible();
+
+  // VS.04 — P&ID Intelligence
+  await page.goto("/work/pid-intelligence");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "P&ID Intelligence" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /R001/i }).click();
+  await expect(page.getByText(/R001 · TAG COMPLETENESS/i)).toBeVisible();
+
+  // VS.05 — CTR Predictor
+  await page.goto("/work/ctr-predictor");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "CTR Predictor" }),
+  ).toBeVisible();
+  await expect(page.getByText(/v1 pipeline — pre-split leakage/i)).toBeVisible();
+  await page.getByRole("button", { name: /Train · 599,971/i }).click();
+  await expect(page.getByText(/TRAIN \[0, 600,000\)/i)).toBeVisible();
+
+  expect(errors).toEqual([]);
 });
 
-test("the single public resume downloads as a PDF", async ({ page, request }) => {
+test("all five /work/[slug] routes have zero horizontal overflow on 390px mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const ch of chapters) {
+    await page.goto(`/work/${ch.slug}`);
+    await page.evaluate(() => document.fonts.ready);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+  }
+});
+
+test("unknown chapter slug returns 404 with Σ! Chapter not found.", async ({
+  page,
+}) => {
+  const response = await page.goto("/work/nonexistent");
+  expect(response?.status()).toBe(404);
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Σ! Chapter not found\./i }),
+  ).toBeVisible();
+});
+
+test("OpenGraph images and canonical resume PDF return HTTP 200 with valid content-types", async ({
+  page,
+  request,
+}) => {
+  const ogHome = await request.get("/opengraph-image");
+  expect(ogHome.status()).toBe(200);
+  expect(ogHome.headers()["content-type"]).toContain("image/png");
+
+  const ogVigil = await request.get("/work/vigil/opengraph-image");
+  expect(ogVigil.status()).toBe(200);
+  expect(ogVigil.headers()["content-type"]).toContain("image/png");
+
   await page.goto("/");
-  const resumeLinks = await page.locator('a[href*="/resumes/"]').evaluateAll(links => [...new Set(links.map(link => link.getAttribute("href")))]);
-  expect(resumeLinks).toEqual(["/resumes/Venkateswara_Sahu_Applied_AI_Resume.pdf"]);
-  const response = await request.get(resumeLinks[0]!);
-  expect(response.status()).toBe(200);
-  expect(response.headers()["content-type"]).toContain("application/pdf");
+  const resumeLinks = await page
+    .locator('a[href*="/resumes/"]')
+    .evaluateAll((nodes) => [
+      ...new Set(nodes.map((node) => node.getAttribute("href"))),
+    ]);
+
+  expect(resumeLinks).toEqual([
+    "/resumes/Venkateswara_Sahu_Applied_AI_Resume.pdf",
+  ]);
+  const res = await request.get(resumeLinks[0] as string);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("application/pdf");
 });
 
-test("footer hover underlines stay beside their labels, not the stretched row bottom", async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    for (const name of ["Resume", "LinkedIn", "GitHub", "Hugging Face"]) {
-      const link = page.getByRole("contentinfo").getByRole("link", { name, exact: true });
-      await link.hover();
-      const geometry = await link.evaluate(element => {
-        const label = element.querySelector("span") ?? element;
-        const range = document.createRange();
-        range.selectNodeContents(label);
-        const text = range.getBoundingClientRect();
-        const underline = getComputedStyle(label, "::after");
-        return {
-          underlineGap: label.getBoundingClientRect().bottom - parseFloat(underline.bottom) - text.bottom,
-          targetHeight: element.getBoundingClientRect().height,
-        };
-      });
-      expect(geometry.underlineGap, `${name} underline at ${width}px`).toBeLessThanOrEqual(10);
-      expect(geometry.targetHeight, `${name} tap target at ${width}px`).toBeGreaterThanOrEqual(44);
-    }
-    const resume = page.getByRole("contentinfo").getByRole("link", { name: "Resume", exact: true });
-    await resume.hover();
-    await expect.poll(() => resume.locator("span").evaluate(element => getComputedStyle(element, "::after").transform)).toBe("matrix(1, 0, 0, 1, 0, 0)");
-    await page.getByRole("contentinfo").screenshot({ path: `.superpowers/portfolio-screenshots/footer-polish-${width}.png` });
-  }
-});
-
-for (const reducedMotion of ["reduce", "no-preference"] as const) {
-  test(`back-to-top appears below the hero and returns keyboard focus with ${reducedMotion} motion`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion });
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
-    const backToTop = page.getByRole("link", { name: "Back to top", exact: true });
-    await expect(backToTop).toBeHidden();
-    await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
-    await expect(backToTop).toBeVisible({ timeout: 1500 });
-    const box = await backToTop.boundingBox();
-    expect(box?.width).toBeGreaterThanOrEqual(48);
-    expect(box?.height).toBeGreaterThanOrEqual(48);
-    expect((box?.x ?? 390) + (box?.width ?? 0)).toBeLessThan(390);
-    expect((box?.y ?? 844) + (box?.height ?? 0)).toBeLessThan(844);
-    await backToTop.focus();
-    await page.keyboard.press("Enter");
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
-    await expect(page.getByRole("link", { name: "Venkateswara Sahu, home" })).toBeFocused();
-    await expect(backToTop).toBeHidden();
-    if (reducedMotion === "reduce") {
-      expect(await page.locator("html").evaluate(element => getComputedStyle(element).scrollBehavior)).toBe("auto");
-    }
-  });
-}
-
-test("project previews crossfade briefly without duplicating accessible content", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+test("header and TOC anchors land intended headings cleanly in the top third of the viewport", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Preview F1InsightAI" }).click();
-  const stage = page.getByRole("region", { name: "F1InsightAI project preview" });
-  await expect.poll(() => stage.evaluate(element => element.getAnimations({ subtree: true })
-    .filter(animation => animation.effect instanceof KeyframeEffect && animation.effect.getKeyframes().some(frame => frame.opacity !== undefined))
-    .map(animation => {
-      const duration = Number(animation.effect?.getTiming().duration);
-      return duration > 0 && duration <= 250;
-    }))).toEqual([true, true]);
-  await expect(stage.getByRole("img")).toHaveCount(1);
-  await expect(stage.getByRole("link", { name: "View evidence ↗" })).toHaveCount(1);
-  for (const key of ["ArrowDown", "End", "Home", "ArrowRight"]) await page.keyboard.press(key);
-  await expect(page.getByRole("button", { name: "Preview F1InsightAI" })).toBeFocused();
-  await expect(stage.getByRole("img")).toHaveCount(1);
-  await expect.poll(() => stage.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
-});
+  await page.evaluate(() => document.fonts.ready);
 
-test("reduced motion skips preview fades, including preference changes during the visit", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("button", { name: "Preview F1InsightAI" }).click();
-  const stage = page.getByRole("region", { name: "F1InsightAI project preview" });
-  await expect(stage.getByRole("img")).toHaveCount(1);
-  expect(await stage.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
-  await expect(stage.getByRole("link", { name: "View evidence ↗" })).toBeVisible();
+  const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+
+  // Chapters -> #contents ("Five Fights")
+  await page.locator("header").getByRole("link", { name: "Chapters" }).click();
+  await page.waitForTimeout(250);
+  const contentsTop = await page.locator("#contents-heading").evaluate((el) => el.getBoundingClientRect().top);
+  expect(contentsTop).toBeGreaterThanOrEqual(headerBottom - 2);
+  expect(contentsTop).toBeLessThanOrEqual(300);
+
+  // Author -> #author (Author's Note Afterword)
+  await page.locator("header").getByRole("link", { name: "Author" }).click();
+  await page.waitForTimeout(250);
+  const authorTop = await page.locator("#author-heading").evaluate((el) => el.getBoundingClientRect().top);
+  expect(authorTop).toBeGreaterThanOrEqual(headerBottom - 2);
+  expect(authorTop).toBeLessThanOrEqual(300);
+
+  // TOC Spread ↓ -> VS.05 CTR Predictor title right below header (no gutter gap)
+  await page.locator("#contents").scrollIntoViewIfNeeded();
+  await page.locator('#contents a[href="#chapter-ctr-predictor"]').nth(1).click();
+  await page.waitForTimeout(250);
+  const ctrTop = await page.locator("#chapter-heading-ctr-predictor").evaluate((el) => el.getBoundingClientRect().top);
+  expect(ctrTop).toBeGreaterThanOrEqual(headerBottom - 2);
+  expect(ctrTop).toBeLessThanOrEqual(300);
 });

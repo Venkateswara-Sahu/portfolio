@@ -1,58 +1,78 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Mono, Instrument_Serif, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Archivo,
+  Cormorant_Garamond,
+  IBM_Plex_Mono,
+} from "next/font/google";
 
-import { ContactFooter } from "@/components/editorial/ContactFooter";
-import { EditorialNav } from "@/components/editorial/EditorialNav";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ColophonFooter } from "@/components/v4/ColophonFooter";
+import { SiteHeader } from "@/components/v4/SiteHeader";
 
 import "./globals.css";
 
-const sans = Manrope({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-archivo",
+  weight: "variable",
+  axes: ["wdth"],
+  display: "swap",
 });
 
-const serif = Instrument_Serif({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  weight: "400",
+  variable: "--font-cormorant",
+  weight: ["500", "600"],
+  style: ["italic"],
+  display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-plex-mono",
   weight: ["400", "500"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://venkateswara-sahu.vercel.app"),
-  title: "Venkateswara Sahu | Applied AI & Machine Learning Engineer",
-  description: "Evaluated AI systems, from concept-drift monitoring to Text-to-SQL agents and document intelligence. Explore project evidence, code, and a master resume.",
+  title: {
+    default: "Venkateswara Sahu — V/S · Applied AI & ML Engineer",
+    template: "%s — Venkateswara Sahu (V/S)",
+  },
+  description:
+    "V/S Vol. 1 — Venkateswara Sahu vs. the silent failure. Five verified Applied AI & ML systems: F1InsightAI (39/40), Vigil (vigil-drift on PyPI), Table Review (~15 ms/pg), P&ID Intelligence, and CTR Predictor (0.7605 AUC).",
   keywords: [
     "Venkateswara Sahu",
-    "Generative AI Engineer",
-    "MLOps Engineer",
-    "LangGraph",
-    "RAG",
+    "Applied AI Engineer",
+    "Machine Learning Engineer",
+    "F1InsightAI",
     "vigil-drift",
+    "Table Review",
+    "P&ID Intelligence",
+    "CTR Predictor",
+    "LangGraph",
+    "Document AI",
     "PyPI",
-    "Computer Vision",
-    "YOLOv8",
-    "Kafka",
-    "Airflow",
-    "TiDB Cloud"
   ],
-  authors: [{ name: "Venkateswara Sahu", url: "https://github.com/Venkateswara-Sahu" }],
+  authors: [
+    {
+      name: "Venkateswara Sahu",
+      url: "https://github.com/Venkateswara-Sahu",
+    },
+  ],
   openGraph: {
-    title: "Venkateswara Sahu | Applied AI & Machine Learning Engineer",
-    description: "Evaluated AI systems with evidence you can inspect. Concept drift, Text-to-SQL, document intelligence, and machine learning.",
+    title: "Venkateswara Sahu — V/S · Applied AI & ML Engineer",
+    description:
+      "Applied AI & ML engineer. I build systems that hold up under scrutiny, and I publish exactly where they don't.",
     url: "https://venkateswara-sahu.vercel.app",
-    siteName: "Venkateswara Sahu Portfolio",
+    siteName: "V/S — Venkateswara Sahu",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Venkateswara Sahu — Applied AI & Machine Learning Engineer",
+        alt: "Venkateswara Sahu — V/S Vol. 1 · Applied AI & ML Engineer",
       },
     ],
     locale: "en_US",
@@ -60,10 +80,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venkateswara Sahu | Applied AI & Machine Learning Engineer",
-    description: "Evaluated AI systems with evidence you can inspect. Concept drift, Text-to-SQL, document intelligence, and machine learning.",
+    title: "Venkateswara Sahu — V/S · Applied AI & ML Engineer",
+    description:
+      "Five verifiable AI systems: F1InsightAI, Vigil (PyPI), Table Review, P&ID Intelligence, and CTR Predictor.",
     images: ["/opengraph-image"],
   },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#f3efe6",
 };
 
 export default function RootLayout({
@@ -74,13 +100,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
+      className={`${archivo.variable} ${cormorant.variable} ${plexMono.variable}`}
     >
       <body id="top">
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <EditorialNav />
+        <div id="reading-rail" aria-hidden="true" />
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <SiteHeader />
         {children}
-        <ContactFooter />
+        <ColophonFooter />
       </body>
     </html>
   );

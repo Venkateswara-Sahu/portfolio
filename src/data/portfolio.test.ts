@@ -1,46 +1,39 @@
 import { describe, expect, it } from "vitest";
 
-import { portfolioContent } from "./portfolio";
+import { getNextProject, getProjectBySlug, PORTFOLIO, SITE_LINKS } from "./portfolio";
 
-describe("portfolioContent", () => {
-  it("positions the candidate and primary work with evidence-led language", () => {
-    expect(portfolioContent.identity.role).toBe(
-      "Applied AI & Machine Learning Engineer",
+describe("editorial portfolio data model", () => {
+  it("contains all five verified flagship systems in exhibition order", () => {
+    expect(PORTFOLIO.projects.map((p) => p.slug)).toEqual([
+      "table-review",
+      "vigil",
+      "f1insightai",
+      "pid-intelligence",
+      "ctr-predictor",
+    ]);
+  });
+
+  it("uses the single canonical public resume PDF and clean links", () => {
+    expect(SITE_LINKS.resume).toBe(
+      "/resumes/Venkateswara_Sahu_Applied_AI_Resume.pdf",
     );
-
-    expect(
-      portfolioContent.projects
-        .filter((project) => project.presentation === "primary")
-        .map((project) => project.title),
-    ).toEqual(["Vigil", "F1InsightAI", "P&ID Intelligence"]);
-
-    const vigil = portfolioContent.projects.find(
-      (project) => project.id === "vigil",
-    );
-
-    expect(vigil?.evaluation.metrics).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          label: "Evaluation seeds",
-          value: "20",
-        }),
-      ]),
-    );
-
-    const vigilCopy = JSON.stringify(vigil);
-    expect(vigilCopy).not.toContain("93.3%");
-    expect(vigilCopy).not.toContain("100%");
-    expect(vigil?.limitations).toContain("No publication is claimed");
-
-    const publicCopy = JSON.stringify(portfolioContent).toLowerCase();
-
-    for (const bannedPhrase of [
-      "enterprise",
-      "production-grade",
-      "advanced",
-      "expert",
-    ]) {
-      expect(publicCopy).not.toContain(bannedPhrase);
+    expect(SITE_LINKS.email).toBe("venkateswarsahu000@gmail.com");
+    for (const project of PORTFOLIO.projects) {
+      expect(project.plate).toMatch(/^\/plates\/.+\.jpg$/);
+      expect(project.metrics.length).toBeGreaterThanOrEqual(3);
+      expect(project.links.length).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it("omits retired or unverified historical claims", () => {
+    const serialized = JSON.stringify(PORTFOLIO);
+    expect(serialized).not.toContain("0.9067");
+    expect(serialized).not.toContain("Unitech");
+    expect(serialized).not.toContain("1,00,000");
+  });
+
+  it("resolves individual case studies and cycles cleanly to the next work", () => {
+    expect(getProjectBySlug("vigil")?.title).toBe("Vigil");
+    expect(getNextProject("ctr-predictor").slug).toBe("table-review");
   });
 });
