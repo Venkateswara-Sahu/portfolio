@@ -248,7 +248,7 @@ export const FACTS: Record<FactId, FactEntry> = {
     value: "2× DPR",
     label: "Optical Loupe · Σ cross-footing · SHA-256 export",
     n: "Cell-level PDF bbox provenance, Σ / Σ≈ / Σ! subtotal checks, deterministic =SUM() Excel + ZIP/SHA-256 manifest",
-    test: "Split-pane React 19 review desk with Night Paper PDF filter and hardened read-only offline Docker worker",
+    test: "Split-pane web review desk with Night Paper PDF filter and hardened read-only offline Docker worker",
     source: "https://github.com/Venkateswara-Sahu/table-review",
     date: "2026-11-15",
     limit:

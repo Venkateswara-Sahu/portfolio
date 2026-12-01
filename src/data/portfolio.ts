@@ -147,7 +147,7 @@ export const PORTFOLIO = {
       problem:
         "Financial analysts lose hours checking black-box OCR exports that silently drop source coordinates, fracture multi-page statements, and misalign accounting negatives or subtotals.",
       contribution:
-        "Architected a four-engine hybrid extraction backend (native_fast ~15 ms/page, persistent Docling + RapidOCR worker, opt-in grounded VLM, auto router), React 19 split-pane review desk with 2× DPR Optical Source Loupe and Night Paper mode, automatic Σ / Σ≈ / Σ! cross-footing checks, hardened offline Docker worker, and deterministic ZIP/SHA-256 workbook provenance.",
+        "Architected a four-engine hybrid extraction backend (native_fast ~15 ms/page, persistent Docling + RapidOCR worker, opt-in grounded VLM, auto router), split-pane web review desk with 2× DPR Optical Source Loupe and Night Paper mode, automatic Σ / Σ≈ / Σ! cross-footing checks, hardened offline Docker worker, and deterministic ZIP/SHA-256 workbook provenance.",
       architecture: [
         "Instant zero-ML PDF outline browser, full-text search with page bounding-box highlights, and 500-page candidate table scanner.",
         "Hybrid extraction router dispatching born-digital pages to native_fast (~15 ms/page) and complex scans to a warm Docling + RapidOCR worker or opt-in VLM.",
@@ -184,13 +184,12 @@ export const PORTFOLIO = {
       stack: [
         "Python 3.12",
         "FastAPI",
+        "Pydantic v2",
+        "SQLAlchemy 2",
         "Docling + RapidOCR",
         "PostgreSQL",
-        "React 19",
-        "TypeScript",
-        "TanStack Query",
         "Docker",
-        "Playwright",
+        "pytest + Playwright",
       ],
       links: [
         {
@@ -570,7 +569,7 @@ export const PORTFOLIO = {
       title: "Production Systems",
       items: [
         "Python 3.12 & FastAPI",
-        "React 19 & TypeScript",
+        "Pydantic v2 & SQLAlchemy 2",
         "PostgreSQL & TiDB Cloud",
         "Hardened Docker Compose",
         "Kafka · Airflow · MLflow",

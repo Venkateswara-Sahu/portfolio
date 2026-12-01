@@ -368,12 +368,12 @@ export const CHAPTERS: Chapter[] = [
       stack: [
         "Python 3.12",
         "FastAPI",
+        "Pydantic v2",
+        "SQLAlchemy 2",
         "PostgreSQL",
         "Docling + RapidOCR",
-        "React 19",
-        "TypeScript",
         "Docker",
-        "Playwright",
+        "pytest + Playwright",
       ],
       throughput: "native_fast ~15 ms/pg · 1–20 pages/run hybrid router",
       tolerance:
@@ -384,7 +384,7 @@ export const CHAPTERS: Chapter[] = [
     problem:
       "Black-box PDF-to-Excel converters strip source coordinates, fracture multi-page financial statements, mishandle accounting parentheses or multi-currency formats, and export static numbers with zero subtotal verification.",
     contribution:
-      "Architected a local-first workbench pairing four extraction engines (native_fast ~15 ms/pg, warm persistent Docling + RapidOCR worker, opt-in grounded VLM, auto router) with a React 19 split-pane desk, 2× DPR Optical Source Loupe, Night Paper PDF filter, automatic Σ / Σ≈ / Σ! vertical and horizontal cross-footing, hardened read-only offline Docker worker, and deterministic ZIP/SHA-256 Excel export.",
+      "Architected a local-first workbench pairing four extraction engines (native_fast ~15 ms/pg, warm persistent Docling + RapidOCR worker, opt-in grounded VLM, auto router) with a split-pane web review desk, 2× DPR Optical Source Loupe, Night Paper PDF filter, automatic Σ / Σ≈ / Σ! vertical and horizontal cross-footing, hardened read-only offline Docker worker, and deterministic ZIP/SHA-256 Excel export.",
     architecture: [
       "Zero-ML PDF outline browser, full-text search with bbox highlights, and 500-page candidate table scanner.",
       "4-engine hybrid router dispatches born-digital vector pages to native_fast (~15 ms/pg) and scanned pages to a warm Docling + RapidOCR worker or opt-in OpenAI-compatible VLM.",
@@ -618,7 +618,7 @@ export const DISCIPLINES: DisciplineEntry[] = [
     title: "Production Systems",
     items: [
       "Python 3.12 & FastAPI",
-      "React 19 & TypeScript",
+      "Pydantic v2 & SQLAlchemy 2",
       "PostgreSQL & TiDB Cloud",
       "Hardened Docker workers",
       "Kafka · Airflow · MLflow",
