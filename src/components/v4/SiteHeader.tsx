@@ -40,8 +40,18 @@ export function SiteHeader() {
             <span aria-hidden="true" className="vs-badge shrink-0">
               {SITE_META.mark}
             </span>
-            <span className="font-display text-[0.86rem] font-bold uppercase tracking-[0.04em] sm:text-[0.92rem]">
-              {scrolled ? SITE_META.volume : SITE_META.fullName}
+            <span className="font-display text-[0.84rem] font-bold uppercase tracking-[0.04em] sm:text-[0.92rem]">
+              {scrolled ? (
+                SITE_META.volume
+              ) : (
+                <>
+                  {SITE_META.firstName}
+                  <span className="hidden min-[440px]:inline">
+                    {" "}
+                    {SITE_META.lastName}
+                  </span>
+                </>
+              )}
             </span>
             {scrolled ? (
               <span className="hidden font-mono-label uppercase tracking-[0.1em] text-[var(--graphite)] md:inline">
@@ -58,8 +68,18 @@ export function SiteHeader() {
             <span aria-hidden="true" className="vs-badge shrink-0">
               {SITE_META.mark}
             </span>
-            <span className="font-display text-[0.86rem] font-bold uppercase tracking-[0.04em] sm:text-[0.92rem]">
-              {scrolled ? SITE_META.volume : SITE_META.fullName}
+            <span className="font-display text-[0.84rem] font-bold uppercase tracking-[0.04em] sm:text-[0.92rem]">
+              {scrolled ? (
+                SITE_META.volume
+              ) : (
+                <>
+                  {SITE_META.firstName}
+                  <span className="hidden min-[440px]:inline">
+                    {" "}
+                    {SITE_META.lastName}
+                  </span>
+                </>
+              )}
             </span>
             {scrolled ? (
               <span className="hidden font-mono-label uppercase tracking-[0.1em] text-[var(--graphite)] md:inline">

@@ -114,19 +114,19 @@ export const SITE_META = {
     "VOL. 1 · Applied AI & ML Engineer · Ex-TransOrg Analytics · Open: BLR · HYD · PNQ · NCR · Remote",
   thesis:
     "Applied AI & ML engineer. I build systems that hold up under scrutiny, and I publish exactly where they don't.",
-  portraitCaption: "VENKATESWARA SAHU — Applied AI/ML Engineer. Finds the leak.",
-  closingLine: "Bring me something that doesn't add up. Σ!",
+  portraitCaption: "VENKATESWARA SAHU — Applied AI & ML Engineer.",
+  closingLine: "Let's talk.",
   colophonNote:
     "End of Vol. 1 · Typeset in Archivo, Cormorant Garamond & IBM Plex Mono · Next.js 16 · Every figure traced to a single fact registry.",
 } as const;
 
 export const PROOF_RAIL: ProofRailItem[] = [
   {
-    id: "rail-f1",
-    label: "39 / 40 Text-to-SQL eval",
-    detail: "F1InsightAI · 0.888 dense MRR@7",
-    factId: "f1_ref_matches",
-    href: "/work/f1insightai",
+    id: "rail-table",
+    label: "~400 tests · Table Review",
+    detail: "native_fast ~15 ms/pg · Σ cross-footing",
+    factId: "tr_tests",
+    href: "/work/table-review",
   },
   {
     id: "rail-vigil",
@@ -136,11 +136,11 @@ export const PROOF_RAIL: ProofRailItem[] = [
     href: "/work/vigil",
   },
   {
-    id: "rail-table",
-    label: "~400 tests · Table Review",
-    detail: "native_fast ~15 ms/pg · Σ cross-footing",
-    factId: "tr_tests",
-    href: "/work/table-review",
+    id: "rail-f1",
+    label: "39 / 40 Text-to-SQL eval",
+    detail: "F1InsightAI · 0.888 dense MRR@7",
+    factId: "f1_ref_matches",
+    href: "/work/f1insightai",
   },
   {
     id: "rail-ctr",

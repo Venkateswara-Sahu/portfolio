@@ -20,7 +20,7 @@ describe("HomePage (v4 V/S Monograph)", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByText(/VENKATESWARA SAHU — Applied AI\/ML Engineer\. Finds the leak\./i),
+      screen.getByText(/VENKATESWARA SAHU — Applied AI & ML Engineer\./i),
     ).toBeInTheDocument();
 
     expect(

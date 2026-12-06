@@ -57,8 +57,7 @@ export function ColophonFooter() {
               </p>
             </div>
             <h2 className="font-compressed mt-5 max-w-[16ch] text-[clamp(2.8rem,7.2vw,6.8rem)] font-black uppercase leading-[0.86] tracking-[-0.025em] text-[var(--sumi-ink)]">
-              Bring me something that doesn&apos;t add up.{" "}
-              <span className="text-[var(--crimson-soft)]">Σ!</span>
+              Let&apos;s talk<span className="text-[var(--crimson-soft)]">.</span>
             </h2>
           </div>
 
@@ -76,7 +75,7 @@ export function ColophonFooter() {
         <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-y border-[var(--sumi-rule-strong)] py-7 sm:mt-16 sm:py-9">
           <a
             href={`mailto:${SITE_LINKS.email}`}
-            className="font-display break-all text-[clamp(1.4rem,3.6vw,3.3rem)] font-bold tracking-[-0.03em] text-[var(--sumi-ink)] transition-colors hover:text-[var(--crimson-soft)]"
+            className="font-display whitespace-nowrap text-[clamp(1.02rem,3.6vw,3.3rem)] font-bold tracking-[-0.03em] text-[var(--sumi-ink)] transition-colors hover:text-[var(--crimson-soft)]"
           >
             {SITE_LINKS.email}
           </a>

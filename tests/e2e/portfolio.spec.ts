@@ -86,7 +86,7 @@ for (const width of [390, 768, 1440]) {
     await expect(
       page.getByRole("heading", {
         level: 2,
-        name: /Bring me something that doesn't add up\. Σ!/i,
+        name: /Let's talk\./i,
       }),
     ).toBeVisible();
 

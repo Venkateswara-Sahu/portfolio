@@ -47,14 +47,23 @@ export function OpticalLoupe({
   const [pos, setPos] = useState({ nx: 0.5, ny: 0.5 });
   const [frameSize, setFrameSize] = useState({ w: 0, h: 0 });
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches);
+    const coarseMq = window.matchMedia("(pointer: coarse)");
+    const update = () => {
+      setReducedMotion(mq.matches);
+      setIsTouch(coarseMq.matches);
+    };
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    coarseMq.addEventListener("change", update);
+    return () => {
+      mq.removeEventListener("change", update);
+      coarseMq.removeEventListener("change", update);
+    };
   }, []);
 
   const syncFrameSize = useCallback(() => {
@@ -227,7 +236,9 @@ export function OpticalLoupe({
         >
           {active
             ? `x ${pixelX} y ${pixelY} · ${zoom.toFixed(1)}×`
-            : `${zoom.toFixed(1)}× LOUPE · HOVER / ARROWS`}
+            : isTouch
+              ? `${zoom.toFixed(1)}× LOUPE · TAP TO INSPECT`
+              : `${zoom.toFixed(1)}× LOUPE · HOVER / ARROWS`}
         </div>
 
         {/* Honest illustration stamp */}

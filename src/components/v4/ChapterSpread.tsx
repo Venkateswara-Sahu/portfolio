@@ -223,7 +223,7 @@ export function ChapterSpread() {
                       />
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ink)] bg-[var(--paper)] pt-4">
+                    <div className="relative z-10 -mx-2 mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ink)] bg-[var(--paper)] px-2 py-4">
                       <p className="m-0 max-w-[26rem] text-[0.95rem] leading-[1.55] text-[var(--graphite)]">
                         {chapter.verdict}
                       </p>
@@ -232,7 +232,7 @@ export function ChapterSpread() {
                         href={`/work/${chapter.slug}`}
                         className="inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 border-2 border-[var(--ink)] bg-[var(--ink)] px-5 font-mono-label font-medium uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--redline)] hover:bg-[var(--redline)]"
                       >
-                        <span>Read chapter</span>
+                        <span>Open tear-down</span>
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </Link>
                     </div>

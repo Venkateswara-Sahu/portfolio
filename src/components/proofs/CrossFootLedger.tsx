@@ -197,20 +197,26 @@ export function CrossFootLedger() {
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left 8 cols: Interactive Table */}
         <div className="overflow-x-auto border-b border-[var(--ink,#0E0E0D)] lg:col-span-8 lg:border-r lg:border-b-0">
-          <table className="w-full border-collapse text-left font-mono text-[12px] tabular-nums">
+          <div className="flex items-center justify-between border-b border-[rgba(14,14,13,0.16)] bg-[var(--paper-deep,#EAE4D7)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--graphite,#57534B)] sm:hidden">
+            <span>Swipe table →</span>
+            <span className="font-semibold text-[var(--redline,#B8301F)]">
+              Q4 (EDIT) &amp; =SUM()
+            </span>
+          </div>
+          <table className="w-full min-w-[580px] border-collapse text-left font-mono text-[12px] tabular-nums">
             <thead>
               <tr className="border-b border-[var(--ink,#0E0E0D)] bg-[var(--paper-deep,#EAE4D7)] text-[var(--graphite,#57534B)]">
-                <th className="px-3 py-2.5 font-medium">LINE ITEM</th>
-                <th className="px-2.5 py-2.5 text-right font-medium">Q1</th>
-                <th className="px-2.5 py-2.5 text-right font-medium">Q2</th>
-                <th className="px-2.5 py-2.5 text-right font-medium">Q3</th>
-                <th className="px-2.5 py-2.5 text-right font-medium text-[var(--ink,#0E0E0D)]">
+                <th className="whitespace-nowrap px-3 py-2.5 font-medium">LINE ITEM</th>
+                <th className="whitespace-nowrap px-2.5 py-2.5 text-right font-medium">Q1</th>
+                <th className="whitespace-nowrap px-2.5 py-2.5 text-right font-medium">Q2</th>
+                <th className="whitespace-nowrap px-2.5 py-2.5 text-right font-medium">Q3</th>
+                <th className="whitespace-nowrap px-2.5 py-2.5 text-right font-medium text-[var(--ink,#0E0E0D)]">
                   Q4 (EDIT)
                 </th>
-                <th className="px-2.5 py-2.5 text-right font-medium">
+                <th className="whitespace-nowrap px-2.5 py-2.5 text-right font-medium">
                   =SUM() FY
                 </th>
-                <th className="px-3 py-2.5 text-right font-medium">CHECK</th>
+                <th className="whitespace-nowrap px-3 py-2.5 text-right font-medium">CHECK</th>
               </tr>
             </thead>
             <tbody>
@@ -228,16 +234,16 @@ export function CrossFootLedger() {
                           : ""
                     }`}
                   >
-                    <td className="px-3 py-2.5 font-sans text-[13px] font-medium text-[var(--ink,#0E0E0D)]">
+                    <td className="whitespace-nowrap px-3 py-2.5 font-sans text-[13px] font-medium text-[var(--ink,#0E0E0D)]">
                       {row.account}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--graphite,#57534B)]">
+                    <td className="whitespace-nowrap px-2.5 py-2.5 text-right text-[var(--graphite,#57534B)]">
                       {formatUsd(row.q1)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--graphite,#57534B)]">
+                    <td className="whitespace-nowrap px-2.5 py-2.5 text-right text-[var(--graphite,#57534B)]">
                       {formatUsd(row.q2)}
                     </td>
-                    <td className="px-2.5 py-2.5 text-right text-[var(--graphite,#57534B)]">
+                    <td className="whitespace-nowrap px-2.5 py-2.5 text-right text-[var(--graphite,#57534B)]">
                       {formatUsd(row.q3)}
                     </td>
                     <td className="px-2 py-1.5 text-right">
@@ -263,10 +269,10 @@ export function CrossFootLedger() {
                         }`}
                       />
                     </td>
-                    <td className="px-2.5 py-2.5 text-right font-semibold text-[var(--ink,#0E0E0D)]">
+                    <td className="whitespace-nowrap px-2.5 py-2.5 text-right font-semibold text-[var(--ink,#0E0E0D)]">
                       {formatUsd(computedFy)}
                     </td>
-                    <td className="px-3 py-2.5 text-right">
+                    <td className="whitespace-nowrap px-3 py-2.5 text-right">
                       {status === "ok" && (
                         <span className="inline-block border border-[var(--ink,#0E0E0D)] px-1.5 py-0.5 text-[var(--ink,#0E0E0D)]">
                           Σ OK
@@ -289,20 +295,20 @@ export function CrossFootLedger() {
 
               {/* Vertical Cross-Foot Totals Row */}
               <tr className="border-t-2 border-[var(--ink,#0E0E0D)] bg-[var(--paper-deep,#EAE4D7)] font-semibold text-[var(--ink,#0E0E0D)]">
-                <td className="px-3 py-3 font-sans text-[13px] font-bold">
+                <td className="whitespace-nowrap px-3 py-3 font-sans text-[13px] font-bold">
                   Net Operating Income (Σ)
                 </td>
-                <td className="px-2.5 py-3 text-right">
+                <td className="whitespace-nowrap px-2.5 py-3 text-right">
                   {formatUsd(DECLARED_NET_Q1)}
                 </td>
-                <td className="px-2.5 py-3 text-right">
+                <td className="whitespace-nowrap px-2.5 py-3 text-right">
                   {formatUsd(DECLARED_NET_Q2)}
                 </td>
-                <td className="px-2.5 py-3 text-right">
+                <td className="whitespace-nowrap px-2.5 py-3 text-right">
                   {formatUsd(DECLARED_NET_Q3)}
                 </td>
                 <td
-                  className={`px-2.5 py-3 text-right ${
+                  className={`whitespace-nowrap px-2.5 py-3 text-right ${
                     netQ4Variance !== 0
                       ? "text-[var(--redline,#B8301F)]"
                       : "text-[var(--ink,#0E0E0D)]"

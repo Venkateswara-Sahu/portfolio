@@ -416,11 +416,11 @@ body::before {
 }
 
 .gutter-pause {
-  height: clamp(3rem, 9vh, 6rem);
+  height: clamp(2.25rem, 6vh, 4rem);
 }
 
 .gutter-dread {
-  height: clamp(4.5rem, 16vh, 9.5rem);
+  height: clamp(3.25rem, 9vh, 5.5rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

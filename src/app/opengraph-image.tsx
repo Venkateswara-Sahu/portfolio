@@ -247,7 +247,7 @@ export default async function Image() {
                 letterSpacing: "0.06em",
               }}
             >
-              00 · AUTHOR · FINDS THE LEAK
+              00 · APPLIED AI &amp; ML ENGINEER
             </span>
             <span style={{ fontSize: 12, color: "#57534B", marginTop: 4 }}>
               Five verifiable Applied AI systems

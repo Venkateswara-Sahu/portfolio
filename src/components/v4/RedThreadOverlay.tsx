@@ -108,22 +108,6 @@ export function RedThreadOverlay() {
         cursor = exit;
       }
 
-      // Terminate cleanly at the bottom of #chapters (never slashing through AuthorsNote)
-      const chaptersEndEl = parent.querySelector<HTMLElement>(
-        "[data-red-thread-chapters-end]",
-      );
-      if (chaptersEndEl) {
-        const endRect = chaptersEndEl.getBoundingClientRect();
-        const endPoint = toLocal(
-          cursor.x + parentRect.left,
-          endRect.bottom - 12,
-        );
-        parts.push(
-          `M ${cursor.x.toFixed(1)} ${cursor.y.toFixed(1)} L ${endPoint.x.toFixed(1)} ${endPoint.y.toFixed(1)}`,
-        );
-        nodes.push(endPoint);
-      }
-
       setSvgData({
         width: Math.ceil(parentRect.width),
         height: Math.ceil(parentRect.height),

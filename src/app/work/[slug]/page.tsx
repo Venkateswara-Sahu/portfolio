@@ -170,22 +170,10 @@ export default async function CaseStudyPage({
           </dl>
         </section>
 
-        {/* 02 · Literal Tear-Down Stage (WebGL2 45° Halftone Wipe: Assembled → Exploded, 4:3 Uncropped) */}
-        <HalftoneWipeStage
-          assembledSrc={plateAsset?.assembled ?? chapter.plate}
-          explodedSrc={plateAsset?.exploded ?? chapter.explodedPlate}
-          assembledAlt={chapter.plateAlt}
-          explodedAlt={chapter.explodedAlt}
-          width={plateAsset?.width ?? 1200}
-          height={plateAsset?.height ?? 896}
-          chapterCode={chapter.code}
-          title={chapter.title}
-        />
-
-        {/* 03 · Verified Metrics Strip (Unboxed Ink-Ruled Ledger) */}
+        {/* 02 · Verified Metrics Strip immediately under Spec Plate */}
         <section
           aria-label="Verified evaluation metrics"
-          className="mt-14 grid grid-cols-1 divide-y divide-[var(--ink)] border-y-2 border-[var(--ink)] md:grid-cols-3 md:divide-x md:divide-y-0"
+          className="mt-10 grid grid-cols-1 divide-y divide-[var(--ink)] border-y-2 border-[var(--ink)] md:grid-cols-3 md:divide-x md:divide-y-0"
         >
           {metrics.map((metric) => (
             <div
@@ -221,6 +209,20 @@ export default async function CaseStudyPage({
             </div>
           ))}
         </section>
+
+        {/* 03 · Literal Tear-Down Stage (constrained height so it fits inside a desktop viewport) */}
+        <div className="mx-auto max-w-[52rem]">
+          <HalftoneWipeStage
+            assembledSrc={plateAsset?.assembled ?? chapter.plate}
+            explodedSrc={plateAsset?.exploded ?? chapter.explodedPlate}
+            assembledAlt={chapter.plateAlt}
+            explodedAlt={chapter.explodedAlt}
+            width={plateAsset?.width ?? 1200}
+            height={plateAsset?.height ?? 896}
+            chapterCode={chapter.code}
+            title={chapter.title}
+          />
+        </div>
 
         {/* 04 · Setup -> The Dread -> The Catch (Impact Panel) */}
         <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">

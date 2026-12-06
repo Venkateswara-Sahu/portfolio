@@ -1,5 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
-import { ArrowDownRight, ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { OpticalLoupe } from "@/components/proofs/OpticalLoupe";
@@ -24,19 +23,10 @@ export function HeroSpread() {
           </p>
           <div className="hidden shrink-0 items-center gap-5 sm:flex">
             <a
-              href={SITE_LINKS.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[var(--redline)] underline-offset-4 hover:underline"
-            >
-              <span>Résumé PDF</span>
-              <ArrowDownToLine size={12} aria-hidden="true" />
-            </a>
-            <a
               href={`mailto:${SITE_LINKS.email}`}
               className="text-[var(--graphite)] underline-offset-4 hover:text-[var(--ink)] hover:underline"
             >
-              Email
+              {SITE_LINKS.email}
             </a>
           </div>
         </div>
@@ -131,29 +121,7 @@ export function HeroSpread() {
                   priority
                   imgClassName="object-cover object-top"
                 >
-                  {/* Internal top panel border line crossing BEHIND the crown of his hair */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-[24%] z-10 border-t-[2.5px] border-[var(--ink)]"
-                  />
-                  {/* Non-photo blue drafting ticks inside upper headroom */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[24%] nonphoto-grid opacity-55"
-                  />
-                  {/* Monochrome-matched crown-of-hair cutout breaking cleanly OVER the 2.5px ink border */}
-                  <img
-                    src={MEDIA_DIMS.portraitCutout.src}
-                    alt=""
-                    aria-hidden="true"
-                    width={MEDIA_DIMS.portraitCutout.width}
-                    height={MEDIA_DIMS.portraitCutout.height}
-                    decoding="async"
-                    draggable={false}
-                    className="pointer-events-none absolute inset-0 z-10 h-full w-full select-none object-cover object-top grayscale contrast-[1.35] brightness-[0.88]"
-                    style={{ clipPath: "inset(0 0 75.5% 0)" }}
-                  />
-                  {/* Fight-card plate tag in top-left headroom (hidden < sm to prevent overlap with Loupe badge) */}
+                  {/* Clean plate tag in top-left */}
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute top-2 left-2 z-10 hidden border border-[var(--ink)] bg-[var(--paper)] px-2 py-0.5 font-mono-label uppercase tracking-[0.1em] text-[var(--ink)] sm:inline-block"
@@ -211,6 +179,25 @@ export function HeroSpread() {
                   </li>
                 );
               })}
+              {/* 6th slot balances the 3x2 grid and jumps straight to live interactive proofs */}
+              <li className="border-b border-[var(--rule)] pb-3">
+                <a
+                  href="#live-proofs"
+                  className="group block focus-visible:outline-2"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-mono-label font-medium text-[var(--redline)] underline decoration-[var(--redline-stroke)] decoration-[1.5px] underline-offset-4 transition-colors group-hover:text-[var(--ink)]">
+                      Try live proofs inline ↓
+                    </span>
+                    <span className="font-mono-label shrink-0 text-[var(--redline)]">
+                      [06]
+                    </span>
+                  </div>
+                  <p className="font-mono-label mt-1.5 text-[var(--graphite)]">
+                    Interactive Cross-Foot Ledger &amp; 500-window Drift Grid
+                  </p>
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
