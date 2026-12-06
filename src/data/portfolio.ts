@@ -85,16 +85,16 @@ export const PORTFOLIO = {
     lastName: "Sahu",
     fullName: "Venkateswara Sahu",
     role: "Applied AI & Machine Learning Engineer",
-    location: "Neelapalli, Andhra Pradesh, India",
+    location: "India · Open to Relocation & Remote",
     availability: "Open to full-time AI / ML roles — India & Remote",
     heroLead:
       "Engineering verifiable AI systems—from local-first Document AI and concept-drift attribution to evaluated LangGraph pipelines.",
     manifesto:
       "Most AI demos break the moment someone checks the numbers. I build applied machine learning systems designed to hold up under scrutiny—linking every extracted cell, drift signal, and generated SQL query back to inspectable evidence.",
     credentialLine:
-      "B.Tech (Hons.) CSE (Data Science & Data Engineering), LPU · CGPA 8.38 · Author of vigil-drift on PyPI · Ex-Generative AI Intern, TransOrg Analytics (Pickl.AI)",
+      "Applied AI & ML Engineer · Author of vigil-drift on PyPI · Ex-Generative AI Intern, TransOrg Analytics (Pickl.AI)",
     bio:
-      "I am a Computer Science graduate focused on applied machine learning, statistical reliability, and document & retrieval systems. When an evaluation looks too flattering, I audit the pipeline until the leak or failure mode is exposed—and ship the fix with tests and reproducible artifacts.",
+      "Applied AI & ML engineer focused on statistical reliability, LLM evaluation, and document extraction systems. When an evaluation looks too flattering, I audit the pipeline until the leak or failure mode is exposed—and ship the fix with tests and reproducible artifacts.",
   },
 
   noiseToVerified: [
@@ -308,7 +308,7 @@ export const PORTFOLIO = {
       problem:
         "Multi-table relational schemas flood language models with irrelevant definitions, triggering hallucinated columns, invalid joins, and unsafe query execution.",
       contribution:
-        "Led technical implementation during the TransOrg Analytics (Pickl.AI) × LPU industry internship—designing the 9-node LangGraph state graph, enriched FAISS sub-schema retrieval with table co-occurrence rules, read-only SQL policy guard, error-guided reflection retry path, Flask API, and live demo.",
+        "Led technical implementation during my Generative AI internship at TransOrg Analytics (Pickl.AI)—designing the 9-node LangGraph state graph, enriched FAISS sub-schema retrieval with table co-occurrence rules, read-only SQL policy guard, error-guided reflection retry path, Flask API, and live demo.",
       architecture: [
         "Intent classifier routes conversational turns separately from relational SQL synthesis.",
         "Enriched FAISS schema retrieval and table co-occurrence rules focus 14 Formula 1 tables into relevant sub-schemas (dense MRR@7 improved 0.678 → 0.888).",
@@ -615,7 +615,7 @@ export const PORTFOLIO = {
     {
       period: "Jan–May 2026",
       role: "Generative AI Intern",
-      organization: "TransOrg Analytics (Pickl.AI) × LPU",
+      organization: "TransOrg Analytics (Pickl.AI)",
       detail:
         "Led technical implementation of F1InsightAI, a 9-node LangGraph Text-to-SQL system over 701,433 Formula 1 records in TiDB Cloud—independently evaluated at 39/40 reference-result matches.",
       links: [

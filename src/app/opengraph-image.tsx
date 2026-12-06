@@ -91,7 +91,7 @@ export default async function Image() {
                 }}
               >
                 <span>VOL. 1 · APPLIED AI &amp; ML ENGINEER</span>
-                <span>LPU &apos;26 · CGPA 8.38 · EX-TRANSORG</span>
+                <span>EX-TRANSORG ANALYTICS · AUTHOR OF VIGIL-DRIFT</span>
               </div>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default async function Image() {
                 letterSpacing: "0.08em",
               }}
             >
-              <span>BLR · HYD · GGN · PNQ · REMOTE</span>
+              <span>BLR · HYD · PNQ · NCR · REMOTE</span>
               <span style={{ color: "#0E0E0D" }}>
                 venkateswara-sahu.vercel.app
               </span>

@@ -18,7 +18,7 @@ export function HeroSpread() {
         <div className="editorial-container flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 font-mono-label uppercase tracking-[0.06em] text-[var(--ink)] sm:py-2.5 sm:tracking-[0.08em]">
           <p className="m-0 leading-snug">
             <span className="sm:hidden">
-              {SITE_META.volume} · {SITE_META.degree} · BLR/HYD/GGN/PNQ/Remote
+              {SITE_META.volume} · Applied AI &amp; ML · BLR/HYD/PNQ/NCR/Remote
             </span>
             <span className="hidden sm:inline">{SITE_META.metaStrip}</span>
           </p>
@@ -169,8 +169,8 @@ export function HeroSpread() {
                   {SITE_META.portraitCaption}
                 </p>
                 <p className="font-mono-label mt-1 text-[var(--graphite)]">
-                  Ex-GenAI Intern · TransOrg Analytics (Pickl.AI) × LPU · Author
-                  of vigil-drift
+                  Ex-GenAI Intern · TransOrg Analytics (Pickl.AI) · Author of
+                  vigil-drift
                 </p>
               </div>
             </div>

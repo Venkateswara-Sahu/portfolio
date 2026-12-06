@@ -104,20 +104,20 @@ export const SITE_META = {
   fullName: "Venkateswara Sahu",
   subtitle: "vs. the silent failure.",
   role: "Applied AI & Machine Learning Engineer",
-  location: "Neelapalli, Andhra Pradesh, India",
-  shortLocation: "Neelapalli, AP, IN",
-  degree: "B.Tech CSE (DS&DE) LPU '26 · CGPA 8.38",
-  openLocations: "Open: BLR · HYD · GGN · PNQ · Remote",
+  location: "India · Open to Relocation & Remote",
+  shortLocation: "India & Remote",
+  degree: "B.Tech (Hons.) CSE — Data Science & Data Engineering",
+  openLocations: "Open: BLR · HYD · PNQ · NCR · Remote",
   availability:
-    "Open to full-time AI / ML / GenAI roles (Bengaluru, Hyderabad, Gurugram, Pune & Remote)",
+    "Open to full-time Applied AI, ML, and GenAI roles across Bengaluru, Hyderabad, Pune, NCR, and Remote",
   metaStrip:
-    "VOL. 1 · Neelapalli, AP, IN · B.Tech CSE (DS&DE) LPU '26 · CGPA 8.38 · Open: BLR HYD GGN PNQ Remote",
+    "VOL. 1 · Applied AI & ML Engineer · Ex-TransOrg Analytics · Open: BLR · HYD · PNQ · NCR · Remote",
   thesis:
     "Applied AI & ML engineer. I build systems that hold up under scrutiny, and I publish exactly where they don't.",
   portraitCaption: "VENKATESWARA SAHU — Applied AI/ML Engineer. Finds the leak.",
   closingLine: "Bring me something that doesn't add up. Σ!",
   colophonNote:
-    "End of Vol. 1 · Typeset in Archivo, Cormorant Garamond & IBM Plex Mono · Next.js 16 · Built to hold 60 fps on Intel Iris Xe · Every figure traced to a single fact registry.",
+    "End of Vol. 1 · Typeset in Archivo, Cormorant Garamond & IBM Plex Mono · Next.js 16 · Every figure traced to a single fact registry.",
 } as const;
 
 export const PROOF_RAIL: ProofRailItem[] = [
@@ -197,7 +197,7 @@ export const CHAPTERS: Chapter[] = [
     problem:
       "Dumping 14 relational tables into an LLM context invites hallucinated column names, broken multi-table joins, and silent read/write policy slips. Earlier project smoke checks also read the wrong retry trace field and used generated SQL tables as a proxy for retrieval quality.",
     contribution:
-      "Led technical implementation during the TransOrg Analytics (Pickl.AI) × LPU internship: built the 9-node LangGraph workflow, enriched FAISS sub-schema retriever with table co-occurrence rules, read-only SQL policy guard, error-guided reflection retry path, Flask API, and independent October 2026 evaluation harness.",
+      "Led technical implementation during my Generative AI internship at TransOrg Analytics (Pickl.AI): built the 9-node LangGraph workflow, enriched FAISS sub-schema retriever with table co-occurrence rules, read-only SQL policy guard, error-guided reflection retry path, Flask API, and independent October 2026 evaluation harness.",
     architecture: [
       "Intent router separates conversational turns from SQL generation before touching database schemas.",
       "Enriched FAISS schema retrieval plus table co-occurrence rules narrow 14 Formula 1 tables (excluding application system tables) into focused sub-schemas, lifting dense MRR@7 from 0.678 to 0.888.",
@@ -664,7 +664,7 @@ export const CHRONOLOGY: ChronologyEntry[] = [
   {
     period: "Jan–May 2026",
     role: "Generative AI Intern",
-    organization: "TransOrg Analytics (Pickl.AI) × LPU",
+    organization: "TransOrg Analytics (Pickl.AI)",
     detail:
       "Led technical implementation of F1InsightAI, a 9-node LangGraph Text-to-SQL system over 701,433 Formula 1 records in 14 TiDB Cloud tables—independently evaluated in Oct 2026 at 39/40 (97.5%) reference matches.",
     links: [
@@ -686,8 +686,8 @@ export const CHRONOLOGY: ChronologyEntry[] = [
 
 export const AUTHORS_NOTE = {
   heading: "Author's Note",
-  subhead: "Vol. 1 Afterword · Neelapalli, Andhra Pradesh, India",
-  body: "I am a 2026 B.Tech (Hons.) CSE graduate from Lovely Professional University (CGPA 8.38/10) and former Generative AI Intern at TransOrg Analytics (Pickl.AI) × LPU. When an evaluation looks too flattering, I assume the pipeline is lying until I inspect the rows, the null distribution, or the split boundary. Every chapter in this volume exists because a silent failure tried to slip past.",
+  subhead: "Vol. 1 Afterword · Applied AI & ML Systems",
+  body: "Applied AI & ML engineer, previously a Generative AI intern at TransOrg Analytics (Pickl.AI). When an evaluation looks too flattering, I assume the pipeline is lying until I inspect the rows, the null distribution, or the split boundary. Every chapter in this volume exists because a silent failure tried to slip past.",
   tastes: [
     {
       index: "01",

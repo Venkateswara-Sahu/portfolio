@@ -152,7 +152,7 @@ export function AuthorsNote() {
               <div className="mt-4 border-t border-[var(--rule-strong)] pt-3 font-mono-label uppercase tracking-[0.08em] text-[var(--ink)]">
                 <p>{SITE_META.fullName}</p>
                 <p className="mt-0.5 text-[var(--graphite)]">
-                  {SITE_META.degree}
+                  {SITE_META.role}
                 </p>
               </div>
             </div>
